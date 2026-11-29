@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <title>BUSINESS LIFE</title>
+
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <style>
@@ -20,7 +21,9 @@
             --red: #ff7777;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -348,7 +351,9 @@
             padding: 17px;
         }
 
-        .panel.active { display: block; }
+        .panel.active {
+            display: block;
+        }
 
         .panel-heading {
             display: flex;
@@ -440,7 +445,9 @@
             margin-top: 10px;
         }
 
-        .input:focus { border-color: var(--gold); }
+        .input:focus {
+            border-color: var(--gold);
+        }
 
         .leaderboard {
             background: var(--panel);
@@ -458,7 +465,9 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .player-row:last-child { border-bottom: none; }
+        .player-row:last-child {
+            border-bottom: none;
+        }
 
         .player-left {
             display: flex;
@@ -815,6 +824,8 @@ function showMessage(id, message, type = "success") {
     const box = document.getElementById(id);
     if (!box) return;
 
+    if (!box) return;
+
     box.textContent = message;
     box.className = "message " + type;
 }
@@ -1107,7 +1118,8 @@ function createItem(container, item, description, buttonText, action) {
 
     const price = document.createElement("div");
     price.className = "item-price";
-    price.textContent = formatMoney(item.price ?? item.salary) + " монет";
+    price.textContent =
+        formatMoney(item.price ?? item.salary) + " монет";
 
     top.append(name, price);
 
@@ -1253,6 +1265,8 @@ function renderInventory() {
     if (!inventory) return;
 
     renderAssets(inventory.businesses, "my-businesses", "business");
+
+    const assets = inventory.assets || [];
 
     const assets = inventory.assets || [];
 
