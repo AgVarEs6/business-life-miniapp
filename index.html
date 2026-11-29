@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <title>BUSINESS LIFE</title>
-
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <style>
@@ -21,9 +19,7 @@
             --red: #ff7777;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -204,24 +200,17 @@
             margin-bottom: 13px;
         }
 
-        .quests-heading h2 {
-            margin: 0;
-            font-size: 16px;
-        }
+        .quests-heading strong { font-size: 14px; }
 
-        .quest-refresh {
-            border: 1px solid var(--border);
-            background: var(--panel2);
-            color: var(--text);
-            border-radius: 9px;
-            padding: 8px 10px;
+        .quests-count {
+            color: var(--gold);
             font-size: 11px;
-            cursor: pointer;
+            font-weight: 800;
         }
 
-        .quest-card {
+        .quest {
             padding: 13px;
-            margin-top: 10px;
+            margin-top: 9px;
             border-radius: 13px;
             background: var(--panel2);
             border: 1px solid var(--border);
@@ -230,33 +219,26 @@
         .quest-top {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
             gap: 10px;
         }
 
-        .quest-name {
-            font-size: 13px;
-            font-weight: 900;
-        }
-
-        .quest-description {
-            margin-top: 6px;
-            color: var(--muted);
-            font-size: 11px;
-            line-height: 1.5;
-        }
+        .quest-name { font-size: 12px; font-weight: 800; }
 
         .quest-reward {
             color: var(--gold);
-            font-size: 10px;
-            font-weight: 800;
-            text-align: right;
+            font-size: 11px;
             white-space: nowrap;
         }
 
-        .quest-progress-track {
-            height: 7px;
-            margin-top: 12px;
+        .quest-description {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .quest-progress {
+            height: 5px;
+            margin-top: 10px;
             overflow: hidden;
             border-radius: 10px;
             background: var(--bg);
@@ -264,1265 +246,1071 @@
 
         .quest-progress-fill {
             height: 100%;
-            width: 0%;
+            background: var(--gold);
             border-radius: 10px;
-            background: linear-gradient(90deg, #c58b35, #f5d17c);
-            transition: width .3s ease;
         }
 
-        .quest-progress-text {
+        .quest-bottom {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 8px;
-            margin-top: 7px;
+            margin-top: 10px;
+        }
+
+        .quest-status {
             color: var(--muted);
             font-size: 10px;
         }
 
-        .quest-button {
-            width: 100%;
-            margin-top: 11px;
-            padding: 10px;
-            border: none;
-            border-radius: 9px;
+        .quest-claim {
+            border: 0;
+            border-radius: 8px;
+            padding: 7px 10px;
             background: var(--gold);
-            color: #18202c;
-            font-size: 11px;
+            color: #151515;
+            font-size: 10px;
             font-weight: 900;
-            cursor: pointer;
         }
 
-        .quest-button:disabled {
-            opacity: .45;
-            cursor: not-allowed;
+        .quest-claim:disabled {
+            opacity: .4;
         }
 
-        .quest-button.claimed {
-            background: rgba(100,214,154,.12);
-            color: var(--green);
-            border: 1px solid rgba(100,214,154,.25);
-            opacity: 1;
+        .tabs {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            scrollbar-width: none;
         }
 
-        .grid {
+        .tabs::-webkit-scrollbar { display: none; }
+
+        .tab {
+            flex: 0 0 auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 13px;
+            background: var(--panel);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .tab.active {
+            background: var(--gold);
+            color: #151515;
+            border-color: var(--gold);
+        }
+
+        .catalog-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
-        .card {
+        .catalog-card {
             min-width: 0;
-            padding: 16px 13px;
-            border-radius: 17px;
-            background: var(--panel);
+            padding: 14px;
             border: 1px solid var(--border);
-            cursor: pointer;
-            transition: .15s;
+            border-radius: 15px;
+            background: var(--panel);
         }
 
-        .card:active { transform: scale(.97); }
-        .card-icon { font-size: 27px; margin-bottom: 12px; }
-        .card-title { font-size: 14px; font-weight: 800; }
+        .catalog-icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
 
-        .card-description {
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 6px;
+        .catalog-name {
+            font-size: 12px;
+            font-weight: 900;
             line-height: 1.4;
         }
 
-        .status {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 9px;
-            color: var(--gold);
-            background: rgba(232,183,90,.1);
-            border: 1px solid rgba(232,183,90,.2);
-            border-radius: 20px;
-            padding: 5px 8px;
-        }
-
-        .panel {
-            display: none;
-            margin-top: 22px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 17px;
-        }
-
-        .panel.active {
-            display: block;
-        }
-
-        .panel-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 17px;
-        }
-
-        .panel-heading h2 { font-size: 19px; margin: 0; }
-
-        .back-button {
-            border: 1px solid var(--border);
-            background: var(--panel2);
-            color: var(--text);
-            border-radius: 10px;
-            padding: 9px 12px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .item {
-            padding: 14px;
-            margin-bottom: 10px;
-            border-radius: 14px;
-            background: var(--panel2);
-            border: 1px solid var(--border);
-        }
-
-        .item-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            align-items: flex-start;
-        }
-
-        .item-name { font-size: 14px; font-weight: 800; }
-
-        .item-price {
-            color: var(--gold);
-            font-size: 13px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .item-description {
+        .catalog-description {
+            min-height: 28px;
+            margin-top: 5px;
             color: var(--muted);
-            font-size: 11px;
-            margin-top: 7px;
-            line-height: 1.5;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .catalog-price {
+            margin-top: 12px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .catalog-income {
+            margin-top: 5px;
+            color: var(--green);
+            font-size: 10px;
         }
 
         .action-button {
             width: 100%;
             margin-top: 12px;
-            border: none;
-            border-radius: 11px;
-            padding: 12px;
+            padding: 10px;
+            border: 0;
+            border-radius: 9px;
             background: var(--gold);
-            color: #18202c;
-            font-size: 12px;
+            color: #151515;
+            font-size: 10px;
             font-weight: 900;
-            cursor: pointer;
         }
 
-        .action-button:disabled { opacity: .5; cursor: not-allowed; }
+        .action-button:disabled {
+            opacity: .45;
+        }
 
         .secondary-button {
             width: 100%;
-            margin-top: 9px;
+            margin-top: 8px;
+            padding: 9px;
             border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 12px;
+            border-radius: 9px;
             background: var(--panel2);
             color: var(--text);
-            font-size: 12px;
+            font-size: 10px;
             font-weight: 800;
-            cursor: pointer;
         }
 
-        .input {
-            width: 100%;
-            background: var(--bg);
+        .inventory-card {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            background: var(--panel);
             border: 1px solid var(--border);
-            border-radius: 11px;
-            color: var(--text);
-            padding: 13px;
-            outline: none;
-            margin-top: 10px;
         }
 
-        .input:focus {
+        .inventory-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .inventory-name {
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .inventory-type {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .inventory-income {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 900;
+            text-align: right;
+        }
+
+        .inventory-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 12px;
+        }
+
+        .meta-chip {
+            padding: 6px 8px;
+            border-radius: 7px;
+            background: var(--panel2);
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .management-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            margin-top: 13px;
+        }
+
+        .management-stat {
+            padding: 9px 6px;
+            border-radius: 9px;
+            background: var(--panel2);
+            text-align: center;
+        }
+
+        .management-stat-label {
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .management-stat-value {
+            margin-top: 5px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .management-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .management-button {
+            min-width: 0;
+            padding: 9px 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--panel2);
+            color: var(--text);
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .management-button:disabled {
+            opacity: .4;
+        }
+
+        .management-button.primary {
+            background: var(--gold);
+            color: #151515;
             border-color: var(--gold);
         }
 
-        .leaderboard {
-            background: var(--panel);
+        .empty-state {
+            padding: 28px 15px;
+            border: 1px dashed var(--border);
+            border-radius: 15px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .bank-card {
+            padding: 18px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #1d3440, #172234);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 15px;
         }
 
-        .player-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .player-row:last-child {
-            border-bottom: none;
-        }
-
-        .player-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .player-place {
-            color: var(--gold);
+        .bank-balance {
+            margin-top: 8px;
+            color: var(--green);
+            font-size: 27px;
             font-weight: 900;
-            font-size: 13px;
-            min-width: 25px;
         }
 
-        .player-name {
-            font-size: 13px;
-            font-weight: 700;
-            overflow-wrap: anywhere;
+        .bank-form {
+            display: grid;
+            gap: 9px;
+            margin-top: 15px;
         }
 
-        .player-money {
+        .bank-input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: var(--panel);
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--panel);
+        }
+
+        .leaderboard-place {
+            width: 25px;
             color: var(--gold);
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .leaderboard-name {
+            flex: 1;
+            min-width: 0;
             font-size: 12px;
             font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .connection {
-            margin-top: 15px;
-            padding: 12px 14px;
-            border-radius: 13px;
-            background: rgba(100,214,154,.08);
-            border: 1px solid rgba(100,214,154,.2);
-            color: var(--green);
-            font-size: 11px;
-            line-height: 1.5;
             overflow-wrap: anywhere;
         }
 
-        .connection.error {
-            background: rgba(255,119,119,.08);
-            border-color: rgba(255,119,119,.2);
-            color: var(--red);
-        }
-
-        .connection.loading {
-            background: rgba(232,183,90,.08);
-            border-color: rgba(232,183,90,.2);
+        .leaderboard-money {
             color: var(--gold);
+            font-size: 11px;
+            font-weight: 900;
+            text-align: right;
         }
 
-        .empty {
+        .panel {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--panel);
+        }
+
+        .panel-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+        .panel-row:last-child { border-bottom: 0; }
+
+        .panel-row span:first-child { color: var(--muted); }
+
+        .panel-row strong {
+            color: var(--gold);
+            text-align: right;
+        }
+
+        .notice {
+            display: none;
+            position: fixed;
+            z-index: 20;
+            left: 14px;
+            right: 14px;
+            bottom: 20px;
+            max-width: 532px;
+            margin: auto;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #202c3e;
+            color: var(--text);
+            font-size: 12px;
+            box-shadow: 0 8px 30px #0008;
+        }
+
+        .notice.error { border-color: var(--red); }
+        .notice.success { border-color: var(--green); }
+
+        .loading {
+            padding: 25px;
             color: var(--muted);
             font-size: 12px;
             text-align: center;
-            padding: 15px 0;
-        }
-
-        .message {
-            display: none;
-            margin-top: 12px;
-            padding: 12px;
-            border-radius: 11px;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .message.success {
-            display: block;
-            color: var(--green);
-            background: rgba(100,214,154,.08);
-        }
-
-        .message.error {
-            display: block;
-            color: var(--red);
-            background: rgba(255,119,119,.08);
-        }
-
-        .info {
-            margin-top: 20px;
-            padding: 14px;
-            border-radius: 15px;
-            background: #111a28;
-            border: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 11px;
-            line-height: 1.6;
-        }
-
-        .close-button {
-            width: 100%;
-            padding: 15px;
-            margin-top: 18px;
-            border: none;
-            border-radius: 14px;
-            background: var(--gold);
-            color: #18202c;
-            font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
         }
 
         .footer {
+            margin-top: 30px;
+            color: var(--muted);
+            font-size: 9px;
             text-align: center;
-            color: #59677a;
-            font-size: 10px;
-            margin-top: 22px;
-            letter-spacing: 1px;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 360px) {
+            body { padding: 14px 10px 25px; }
+            .catalog-grid { grid-template-columns: 1fr; }
+            .balance-value { font-size: 29px; }
+            .management-actions { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
 <div class="container">
-
-    <div class="header">
+    <header class="header">
         <div class="logo">BUSINESS LIFE</div>
-        <div class="avatar">🏙️</div>
-    </div>
+        <div class="avatar">💼</div>
+    </header>
 
-    <h1 class="welcome" id="greeting">Построй свою империю</h1>
-    <div class="subtitle">Твоя история. Твои решения. Твой бизнес.</div>
+    <div class="welcome" id="welcome">Добро пожаловать!</div>
+    <div class="subtitle">Твоя собственная бизнес-империя начинается здесь</div>
 
-    <div class="balance">
-        <div class="balance-label">ИГРОВОЙ БАЛАНС</div>
+    <section class="balance">
+        <div class="balance-label">ТВОЙ БАЛАНС</div>
         <div class="balance-value" id="balance">Загрузка...</div>
-        <div class="balance-note" id="balance-note">Получаем данные аккаунта</div>
-    </div>
+        <div class="balance-note">Игровая валюта · наличные средства</div>
+    </section>
 
     <div class="mini-stats">
         <div class="mini-stat">
-            <div class="mini-stat-label">В БАНКЕ</div>
-            <div class="mini-stat-value" id="bank-balance">—</div>
+            <div class="mini-stat-label">НА БАНКОВСКОМ СЧЁТЕ</div>
+            <div class="mini-stat-value" id="bankBalance">0 ₽</div>
         </div>
         <div class="mini-stat">
-            <div class="mini-stat-label">РЕПУТАЦИЯ</div>
-            <div class="mini-stat-value" id="reputation">—</div>
+            <div class="mini-stat-label">ТВОЙ УРОВЕНЬ</div>
+            <div class="mini-stat-value" id="level">1</div>
         </div>
     </div>
 
-    <div class="progression">
+    <section class="progression">
         <div class="progression-top">
             <div>
-                <div class="mini-stat-label">ТВОЙ УРОВЕНЬ</div>
-                <div class="progression-level" id="player-level">Уровень 1 / 1000</div>
+                <div class="mini-stat-label">ПРОГРЕСС ИГРОКА</div>
+                <div class="progression-level" id="progressionLevel">Уровень 1</div>
             </div>
-            <div class="progression-streak" id="daily-streak">🔥 0 дней</div>
+            <div class="progression-streak" id="streak">🔥 0 дней</div>
         </div>
-
-        <div class="progression-caption" id="xp-caption">
-            Развивайся и получай опыт за игровые действия
-        </div>
-
+        <div class="progression-caption" id="progressionCaption">Развивайся и открывай новые возможности</div>
         <div class="xp-track">
-            <div class="xp-fill" id="xp-progress"></div>
+            <div class="xp-fill" id="xpFill"></div>
         </div>
-
         <div class="xp-info">
-            <span id="xp-current">0 XP</span>
-            <span id="xp-required">100 XP</span>
+            <span id="xpCurrent">0 XP</span>
+            <span id="xpNext">100 XP</span>
         </div>
-    </div>
+    </section>
 
     <section class="quests-section">
         <div class="quests-heading">
-            <h2>📋 Ежедневные задания</h2>
-            <button class="quest-refresh" id="refresh-quests">Обновить</button>
+            <strong>🎯 Ежедневные задания</strong>
+            <span class="quests-count" id="questsCount">0/3</span>
         </div>
-        <div id="quests-list">
-            <div class="empty">Загружаем ежедневные задания...</div>
+        <div id="questsList">
+            <div class="loading">Загружаем задания...</div>
         </div>
-        <div class="message" id="quests-message"></div>
     </section>
 
-    <div class="section-title">ТВОЯ ИМПЕРИЯ</div>
+    <div class="section-title">УПРАВЛЕНИЕ ИМПЕРИЕЙ</div>
 
-    <div class="grid">
-        <div class="card" onclick="openSection('career')">
-            <div class="card-icon">💼</div>
-            <div class="card-title">Карьера</div>
-            <div class="card-description">Работай и получай зарплату</div>
-            <div class="status">РАЗВИВАЙСЯ</div>
-        </div>
+    <nav class="tabs">
+        <button class="tab active" data-tab="businesses">🏢 Бизнес</button>
+        <button class="tab" data-tab="cars">🚘 Авто</button>
+        <button class="tab" data-tab="properties">🏠 Недвижимость</button>
+        <button class="tab" data-tab="bank">🏦 Банк</button>
+        <button class="tab" data-tab="rating">🏆 Рейтинг</button>
+    </nav>
 
-        <div class="card" onclick="openSection('business')">
-            <div class="card-icon">🏢</div>
-            <div class="card-title">Бизнес</div>
-            <div class="card-description">Покупай предприятия и собирай прибыль</div>
-            <div class="status">ИНВЕСТИРУЙ</div>
-        </div>
-
-        <div class="card" onclick="openSection('cars')">
-            <div class="card-icon">🚘</div>
-            <div class="card-title">Автопарк</div>
-            <div class="card-description">Собирай коллекцию автомобилей</div>
-            <div class="status">КОЛЛЕКЦИЯ</div>
-        </div>
-
-        <div class="card" onclick="openSection('property')">
-            <div class="card-icon">🏠</div>
-            <div class="card-title">Недвижимость</div>
-            <div class="card-description">Приобретай новые владения</div>
-            <div class="status">СОБСТВЕННОСТЬ</div>
-        </div>
-
-        <div class="card" onclick="openSection('bank')">
-            <div class="card-icon">🏦</div>
-            <div class="card-title">Банк</div>
-            <div class="card-description">Управляй игровыми средствами</div>
-            <div class="status">ФИНАНСЫ</div>
-        </div>
-
-        <div class="card" onclick="openSection('rating')">
-            <div class="card-icon">🏆</div>
-            <div class="card-title">Рейтинг</div>
-            <div class="card-description">Соревнуйся с другими игроками</div>
-            <div class="status">ЛИДЕРСТВО</div>
-        </div>
-    </div>
-
-    <section class="panel" id="career">
-        <div class="panel-heading">
-            <h2>💼 Карьера</h2>
-            <button class="back-button" onclick="closeSections()">Назад</button>
-        </div>
-        <div id="jobs-list"></div>
-        <div class="message" id="career-message"></div>
-    </section>
-
-    <section class="panel" id="business">
-        <div class="panel-heading">
-            <h2>🏢 Бизнес</h2>
-            <button class="back-button" onclick="closeSections()">Назад</button>
-        </div>
-        <div id="business-list"></div>
-        <button class="secondary-button" onclick="collectBusiness()">💰 Собрать доход</button>
+    <section id="tab-businesses">
         <div class="section-title">МОИ ПРЕДПРИЯТИЯ</div>
-        <div id="my-businesses"></div>
-        <div class="message" id="business-message"></div>
+        <div id="myBusinesses">
+            <div class="loading">Загружаем бизнесы...</div>
+        </div>
+
+        <div class="section-title">КАТАЛОГ БИЗНЕСА</div>
+        <div class="catalog-grid" id="businessCatalog">
+            <div class="loading">Загружаем каталог...</div>
+        </div>
     </section>
 
-    <section class="panel" id="cars">
-        <div class="panel-heading">
-            <h2>🚘 Автопарк</h2>
-            <button class="back-button" onclick="closeSections()">Назад</button>
+    <section id="tab-cars" class="hidden">
+        <div class="section-title">МОЙ ГАРАЖ</div>
+        <div id="myCars"></div>
+
+        <div class="section-title">АВТОМОБИЛИ</div>
+        <div class="catalog-grid" id="carCatalog">
+            <div class="loading">Загружаем автомобили...</div>
         </div>
-        <div id="cars-list"></div>
-        <div class="section-title">МОИ АВТОМОБИЛИ</div>
-        <div id="my-cars"></div>
-        <div class="message" id="cars-message"></div>
     </section>
 
-    <section class="panel" id="property">
-        <div class="panel-heading">
-            <h2>🏠 Недвижимость</h2>
-            <button class="back-button" onclick="closeSections()">Назад</button>
-        </div>
-        <div id="property-list"></div>
+    <section id="tab-properties" class="hidden">
         <div class="section-title">МОЯ НЕДВИЖИМОСТЬ</div>
-        <div id="my-property"></div>
-        <div class="message" id="property-message"></div>
-    </section>
+        <div id="myProperties"></div>
 
-    <section class="panel" id="bank">
-        <div class="panel-heading">
-            <h2>🏦 Банк</h2>
-            <button class="back-button" onclick="closeSections()">Назад</button>
-        </div>
-
-        <div class="item">
-            <div class="item-name">Текущий баланс</div>
-            <div class="item-price" id="bank-current-balance">—</div>
-        </div>
-
-        <input class="input" id="bank-amount" type="number" min="1" step="1" placeholder="Введите сумму">
-
-        <button class="action-button" onclick="bankTransfer(true)">ПОЛОЖИТЬ В БАНК</button>
-        <button class="secondary-button" onclick="bankTransfer(false)">СНЯТЬ С БАНКА</button>
-        <div class="message" id="bank-message"></div>
-    </section>
-
-    <section class="panel" id="rating">
-        <div class="panel-heading">
-            <h2>🏆 Рейтинг</h2>
-            <button class="back-button" onclick="closeSections()">Назад</button>
-        </div>
-        <div class="leaderboard" id="leaderboard">
-            <div class="empty">Загружаем рейтинг...</div>
+        <div class="section-title">ОБЪЕКТЫ НЕДВИЖИМОСТИ</div>
+        <div class="catalog-grid" id="propertyCatalog">
+            <div class="loading">Загружаем недвижимость...</div>
         </div>
     </section>
 
-    <div class="connection loading" id="connection">
-        Подключаемся к серверу...
-    </div>
+    <section id="tab-bank" class="hidden">
+        <div class="section-title">БАНКОВСКИЙ СЧЁТ</div>
+        <div class="bank-card">
+            <div class="mini-stat-label">ДОСТУПНО НА СЧЁТЕ</div>
+            <div class="bank-balance" id="bankPageBalance">0 ₽</div>
+            <div class="balance-note">Переводи средства между наличными и банковским счётом</div>
+        </div>
 
-    <div class="info">
-        BUSINESS LIFE — экономический симулятор.
-        Все покупки, зарплаты и банковские операции используют игровой баланс.
-    </div>
+        <div class="panel" style="margin-top:12px">
+            <div class="bank-form">
+                <input class="bank-input" id="bankAmount" type="number" min="1" placeholder="Сумма перевода">
+                <button class="action-button" onclick="bankTransfer('deposit')">Пополнить счёт</button>
+                <button class="secondary-button" onclick="bankTransfer('withdraw')">Снять наличные</button>
+            </div>
+        </div>
+    </section>
 
-    <button class="close-button" id="close">ЗАКРЫТЬ ПРИЛОЖЕНИЕ</button>
-    <div class="footer">BUSINESS LIFE · ECONOMIC SIMULATOR</div>
+    <section id="tab-rating" class="hidden">
+        <div class="section-title">ТОП ИГРОКОВ</div>
+        <div id="leaderboard">
+            <div class="loading">Загружаем рейтинг...</div>
+        </div>
+    </section>
+
+    <div class="footer">BUSINESS LIFE · BUILD YOUR EMPIRE</div>
 </div>
 
+<div class="notice" id="notice"></div>
+
 <script>
-"use strict";
-
-const API_BASE = "https://business-life-api.onrender.com";
 const tg = window.Telegram?.WebApp;
+if (tg) {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor("#0b101b");
+    tg.setBackgroundColor("#0b101b");
+}
 
-let initData = "";
+const API_URL = "https://business-life-api.onrender.com";
 let currentUser = null;
-let catalog = null;
-let inventory = null;
-let quests = [];
-
-const el = {
-    greeting: document.getElementById("greeting"),
-    balance: document.getElementById("balance"),
-    balanceNote: document.getElementById("balance-note"),
-    bank: document.getElementById("bank-balance"),
-    reputation: document.getElementById("reputation"),
-    connection: document.getElementById("connection"),
-    leaderboard: document.getElementById("leaderboard")
-};
+let catalogData = null;
+let inventoryData = null;
+let managementData = null;
+let activeTab = "businesses";
+let noticeTimeout = null;
 
 function formatMoney(value) {
-    const number = Number(value ?? 0);
-    if (!Number.isFinite(number)) return "0";
-
-    return new Intl.NumberFormat("ru-RU", {
-        maximumFractionDigits: 0
-    }).format(number);
+    const number = Number(value || 0);
+    return number.toLocaleString("ru-RU") + " ₽";
 }
 
-function pluralDays(value) {
-    const n = Math.abs(Number(value)) % 100;
-    const last = n % 10;
-
-    if (n >= 11 && n <= 14) return "дней";
-    if (last === 1) return "день";
-    if (last >= 2 && last <= 4) return "дня";
-    return "дней";
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
 }
 
-function setConnection(message, type = "") {
-    el.connection.textContent = message;
-    el.connection.className = "connection " + type;
+function showNotice(message, type = "success") {
+    const element = document.getElementById("notice");
+    element.textContent = message;
+    element.className = "notice " + type;
+    element.style.display = "block";
+
+    clearTimeout(noticeTimeout);
+    noticeTimeout = setTimeout(() => {
+        element.style.display = "none";
+    }, 3500);
 }
 
-function showMessage(id, message, type = "success") {
-    const box = document.getElementById(id);
-    if (!box) return;
+async function apiRequest(path, options = {}) {
+    const initData = tg?.initData || "";
 
-    if (!box) return;
+    if (!initData) {
+        throw new Error("Открой Mini App через Telegram.");
+    }
 
-    box.textContent = message;
-    box.className = "message " + type;
-}
-
-async function apiRequest(path, method = "GET", body = null) {
-    const url = API_BASE + path;
-
-    const options = {
-        method,
+    const response = await fetch(API_URL + path, {
+        ...options,
         headers: {
-            "X-Telegram-Init-Data": initData
+            "Content-Type": "application/json",
+            "X-Telegram-Init-Data": initData,
+            ...(options.headers || {})
         }
-    };
+    });
 
-    if (body !== null) {
-        options.headers["Content-Type"] = "application/json";
-        options.body = JSON.stringify(body);
-    }
-
-    let response;
-
-    try {
-        response = await fetch(url, options);
-    } catch (error) {
-        console.error("NETWORK ERROR:", {
-            url,
-            message: error.message,
-            name: error.name
-        });
-
-        throw new Error(
-            "Не удалось выполнить сетевой запрос к API. URL: " +
-            url + ". Ошибка: " +
-            (error.message || error.name || "NetworkError")
-        );
-    }
-
-    let data = {};
-
+    let data;
     try {
         data = await response.json();
-    } catch (error) {
-        console.error("JSON PARSE ERROR:", error);
-        throw new Error("Сервер вернул некорректный ответ. HTTP " + response.status);
+    } catch {
+        throw new Error("Сервер вернул некорректный ответ.");
     }
 
     if (!response.ok) {
-        console.error("API RESPONSE ERROR:", response.status, data);
-        throw new Error(data.detail || ("Ошибка сервера: HTTP " + response.status));
+        throw new Error(data.detail || data.message || "Ошибка сервера.");
     }
 
     return data;
 }
 
-/* ПРОФИЛЬ И ПРОКАЧКА */
+function updateBalances(user) {
+    if (!user) return;
 
-function showProfile(user) {
-    currentUser = user;
+    const balance = user.balance ?? user.cash ?? 0;
+    const bank = user.bank_balance ?? user.bank ?? 0;
 
-    el.greeting.textContent =
-        "Привет, " + (user.first_name || "игрок") + "!";
+    document.getElementById("balance").textContent = formatMoney(balance);
+    document.getElementById("bankBalance").textContent = formatMoney(bank);
+    document.getElementById("bankPageBalance").textContent = formatMoney(bank);
 
-    el.balance.textContent = formatMoney(user.balance);
-    el.balanceNote.textContent = "Твои игровые средства";
-    el.bank.textContent = formatMoney(user.bank_balance);
-    el.reputation.textContent = formatMoney(user.reputation);
-
-    const bankCurrent = document.getElementById("bank-current-balance");
-
-    if (bankCurrent) {
-        bankCurrent.textContent = formatMoney(user.bank_balance) + " монет";
+    if (user.level !== undefined) {
+        document.getElementById("level").textContent = user.level;
+        document.getElementById("progressionLevel").textContent = "Уровень " + user.level;
     }
 
-    updateProgression(user);
+    currentUser = { ...currentUser, ...user };
 }
 
 function updateProgression(user) {
-    const level = Number(user.level ?? 1);
-    const xp = Number(user.xp ?? 0);
-    const required = Number(user.xp_required ?? 0);
-    const percent = Number(user.progress_percent ?? 0);
-    const streak = Number(user.daily_streak ?? 0);
-    const maxLevel = Number(user.max_level ?? 1000);
-    const isMaxLevel = Boolean(user.is_max_level || level >= maxLevel);
+    if (!user) return;
 
-    document.getElementById("player-level").textContent =
-        "Уровень " + level + " / " + maxLevel;
+    const level = Number(user.level || 1);
+    const xp = Number(user.xp || 0);
+    const nextXp = Number(user.next_level_xp || user.xp_to_next_level || (100 + level * 25));
+    const streak = Number(user.streak || user.daily_streak || 0);
 
-    document.getElementById("daily-streak").textContent =
-        "🔥 " + streak + " " + pluralDays(streak);
+    document.getElementById("level").textContent = level;
+    document.getElementById("progressionLevel").textContent = "Уровень " + level;
+    document.getElementById("streak").textContent = "🔥 " + streak + " дн.";
 
-    document.getElementById("xp-progress").style.width =
-        Math.max(0, Math.min(100, percent)) + "%";
+    const percent = nextXp > 0 ? Math.min(100, (xp / nextXp) * 100) : 100;
+    document.getElementById("xpFill").style.width = percent + "%";
+    document.getElementById("xpCurrent").textContent = xp + " XP";
+    document.getElementById("xpNext").textContent = nextXp + " XP";
 
-    document.getElementById("xp-current").textContent =
-        formatMoney(xp) + " XP";
-
-    document.getElementById("xp-required").textContent =
-        isMaxLevel ? "МАКСИМАЛЬНЫЙ УРОВЕНЬ" : formatMoney(required) + " XP";
-
-    document.getElementById("xp-caption").textContent =
-        isMaxLevel
-            ? "Ты достиг максимального уровня!"
-            : "До следующего уровня: " +
-                formatMoney(Math.max(0, required - xp)) + " XP";
-}
-
-function updateBalances(user) {
-    if (!user || !currentUser) return;
-
-    currentUser = { ...currentUser, ...user };
-    showProfile(currentUser);
-}
-
-/* НАВИГАЦИЯ */
-
-function openSection(id) {
-    closeSections();
-
-    const section = document.getElementById(id);
-
-    if (section) {
-        section.classList.add("active");
-        section.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (level >= 1000) {
+        document.getElementById("progressionCaption").textContent = "Максимальный уровень достигнут!";
+    } else {
+        document.getElementById("progressionCaption").textContent = "Продолжай работать и развивать свою империю";
     }
 }
 
-function closeSections() {
-    document.querySelectorAll(".panel").forEach(panel => {
-        panel.classList.remove("active");
+function setActiveTab(tab) {
+    activeTab = tab;
+
+    document.querySelectorAll(".tab").forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === tab);
     });
+
+    ["businesses", "cars", "properties", "bank", "rating"].forEach(name => {
+        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
+    });
+
+    if (tab === "rating") loadLeaderboard();
+    if (tab === "bank" && currentUser) {
+        document.getElementById("bankPageBalance").textContent =
+            formatMoney(currentUser.bank_balance ?? currentUser.bank ?? 0);
+    }
 }
 
-/* ЕЖЕДНЕВНЫЕ ЗАДАНИЯ */
+document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => setActiveTab(button.dataset.tab));
+});
 
-function renderQuests() {
-    const container = document.getElementById("quests-list");
-    container.replaceChildren();
+function getArray(data, ...keys) {
+    for (const key of keys) {
+        if (Array.isArray(data?.[key])) return data[key];
+    }
+    return [];
+}
 
-    if (!quests.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "На сегодня заданий нет.";
-        container.appendChild(empty);
+function getItemName(item) {
+    return item.name || item.title || item.business_name || item.car_name || item.property_name || "Объект";
+}
+
+function getItemPrice(item) {
+    return Number(item.price ?? item.purchase_price ?? item.cost ?? 0);
+}
+
+function getItemIncome(item) {
+    return Number(item.income_per_hour ?? item.income ?? item.hourly_income ?? 0);
+}
+
+function renderCatalog(items, targetId, type) {
+    const target = document.getElementById(targetId);
+
+    if (!items.length) {
+        target.innerHTML = '<div class="empty-state">Пока нет доступных объектов.</div>';
         return;
     }
 
-    quests.forEach(quest => {
-        const progress = Number(quest.progress ?? 0);
-        const target = Math.max(1, Number(quest.target ?? 1));
-        const percent = Math.min(100, Math.max(0, progress / target * 100));
+    target.innerHTML = items.map(item => {
+        const name = escapeHtml(getItemName(item));
+        const price = getItemPrice(item);
+        const income = getItemIncome(item);
+        const icon = escapeHtml(item.icon || item.emoji || (type === "business" ? "🏢" : type === "car" ? "🚘" : "🏠"));
+        const description = escapeHtml(item.description || item.desc || "Объект для развития твоей империи.");
 
-        const completed = Boolean(quest.completed);
-        const claimed = Boolean(quest.claimed);
-
-        const card = document.createElement("div");
-        card.className = "quest-card";
-
-        const top = document.createElement("div");
-        top.className = "quest-top";
-
-        const info = document.createElement("div");
-
-        const name = document.createElement("div");
-        name.className = "quest-name";
-        name.textContent = quest.title || "Задание";
-
-        const description = document.createElement("div");
-        description.className = "quest-description";
-        description.textContent = quest.description || "";
-
-        info.append(name, description);
-
-        const reward = document.createElement("div");
-        reward.className = "quest-reward";
-        reward.textContent =
-            "+" + formatMoney(quest.reward_money) + " монет" +
-            "\n+" + formatMoney(quest.reward_xp) + " XP";
-        reward.style.whiteSpace = "pre-line";
-
-        top.append(info, reward);
-
-        const track = document.createElement("div");
-        track.className = "quest-progress-track";
-
-        const fill = document.createElement("div");
-        fill.className = "quest-progress-fill";
-        fill.style.width = percent + "%";
-        track.appendChild(fill);
-
-        const progressText = document.createElement("div");
-        progressText.className = "quest-progress-text";
-
-        const count = document.createElement("span");
-        count.textContent = formatMoney(progress) + " / " + formatMoney(target);
-
-        const status = document.createElement("span");
-        status.textContent = claimed
-            ? "Награда получена"
-            : completed
-                ? "Выполнено"
-                : "В процессе";
-
-        progressText.append(count, status);
-
-        const button = document.createElement("button");
-        button.className = "quest-button";
-
-        if (claimed) {
-            button.textContent = "✓ НАГРАДА ПОЛУЧЕНА";
-            button.classList.add("claimed");
-            button.disabled = true;
-        } else if (completed) {
-            button.textContent = "ЗАБРАТЬ НАГРАДУ";
-            button.addEventListener("click", () => claimQuest(quest.key, button));
-        } else {
-            button.textContent = "ВЫПОЛНИ ЗАДАНИЕ";
-            button.disabled = true;
-        }
-
-        card.append(top, track, progressText, button);
-        container.appendChild(card);
-    });
+        return `
+            <article class="catalog-card">
+                <div class="catalog-icon">${icon}</div>
+                <div class="catalog-name">${name}</div>
+                <div class="catalog-description">${description}</div>
+                <div class="catalog-price">${formatMoney(price)}</div>
+                ${income > 0 ? `<div class="catalog-income">Доход: ${formatMoney(income)}/ч</div>` : ""}
+                <button class="action-button" onclick="buyAsset('${type}', '${escapeHtml(item.id ?? item.key ?? item.type ?? "")}')">
+                    Купить
+                </button>
+            </article>
+        `;
+    }).join("");
 }
 
-async function loadQuests() {
-    const container = document.getElementById("quests-list");
-    container.innerHTML = '<div class="empty">Загружаем задания...</div>';
+function renderInventory(items, targetId, type) {
+    const target = document.getElementById(targetId);
 
-    try {
-        const data = await apiRequest("/api/quests");
-        quests = Array.isArray(data) ? data : (data.quests || []);
-        renderQuests();
-    } catch (error) {
-        container.replaceChildren();
-
-        const message = document.createElement("div");
-        message.className = "empty";
-        message.textContent = "Не удалось загрузить задания: " + error.message;
-        container.appendChild(message);
-    }
-}
-
-async function claimQuest(key, button) {
-    if (!key || button.disabled) return;
-
-    button.disabled = true;
-    button.textContent = "ПОЛУЧАЕМ...";
-
-    try {
-        const result = await apiRequest(
-            "/api/quests/" + encodeURIComponent(key) + "/claim",
-            "POST"
-        );
-
-        if (result.user) {
-            updateBalances(result.user);
-        } else {
-            const user = await apiRequest("/api/me");
-            showProfile(user);
-        }
-
-        showMessage(
-            "quests-message",
-            result.message || "Награда успешно получена!"
-        );
-
-        await loadQuests();
-
-    } catch (error) {
-        button.disabled = false;
-        button.textContent = "ЗАБРАТЬ НАГРАДУ";
-
-        showMessage("quests-message", error.message, "error");
-    }
-}
-
-/* СОЗДАНИЕ КАРТОЧЕК */
-
-function createItem(container, item, description, buttonText, action) {
-    const box = document.createElement("div");
-    box.className = "item";
-
-    const top = document.createElement("div");
-    top.className = "item-top";
-
-    const name = document.createElement("div");
-    name.className = "item-name";
-    name.textContent = item.name;
-
-    const price = document.createElement("div");
-    price.className = "item-price";
-    price.textContent =
-        formatMoney(item.price ?? item.salary) + " монет";
-
-    top.append(name, price);
-
-    const desc = document.createElement("div");
-    desc.className = "item-description";
-    desc.textContent = description;
-
-    const button = document.createElement("button");
-    button.className = "action-button";
-    button.textContent = buttonText;
-    button.addEventListener("click", action);
-
-    box.append(top, desc, button);
-    container.appendChild(box);
-}
-
-/* КАРЬЕРА */
-
-function renderJobs() {
-    const container = document.getElementById("jobs-list");
-    container.replaceChildren();
-
-    if (!catalog?.jobs?.length) {
-        container.textContent = "Профессии не найдены.";
+    if (!items.length) {
+        target.innerHTML = '<div class="empty-state">Здесь пока пусто. Загляни в каталог и приобрети первый объект.</div>';
         return;
     }
 
-    catalog.jobs.forEach(job => {
-        createItem(
-            container,
-            { name: job.name, salary: job.salary },
-            "Зарплата за смену. Повторная работа доступна через час.",
-            "ВЫЙТИ НА СМЕНУ",
-            () => doWork(job.key)
-        );
-    });
+    target.innerHTML = items.map(item => {
+        const name = escapeHtml(getItemName(item));
+        const income = getItemIncome(item);
+        const level = Number(item.level || 1);
+
+        return `
+            <article class="inventory-card">
+                <div class="inventory-top">
+                    <div>
+                        <div class="inventory-name">${name}</div>
+                        <div class="inventory-type">${type === "business" ? "Предприятие" : type === "car" ? "Автомобиль" : "Недвижимость"}</div>
+                    </div>
+                    ${income > 0 ? `<div class="inventory-income">${formatMoney(income)}/ч</div>` : ""}
+                </div>
+                <div class="inventory-meta">
+                    <span class="meta-chip">Уровень ${level}</span>
+                    ${item.purchase_price ? `<span class="meta-chip">Стоимость: ${formatMoney(item.purchase_price)}</span>` : ""}
+                </div>
+            </article>
+        `;
+    }).join("");
 }
 
-/* БИЗНЕС */
+async function loadProfile() {
+    const data = await apiRequest("/api/me");
+    const user = data.user || data;
 
-function renderBusinesses() {
-    const container = document.getElementById("business-list");
-    container.replaceChildren();
+    currentUser = user;
 
-    if (!catalog?.businesses?.length) {
-        container.textContent = "Бизнесы не найдены.";
-        return;
-    }
+    const firstName = user.first_name || user.name || user.username || "Игрок";
+    document.getElementById("welcome").textContent = "Привет, " + firstName + "!";
 
-    catalog.businesses.forEach(item => {
-        createItem(
-            container,
-            item,
-            "Доход: " + formatMoney(item.income_per_hour) + " монет в час.",
-            "КУПИТЬ БИЗНЕС",
-            () => purchaseBusiness(item.key)
-        );
-    });
-}
-
-/* ИМУЩЕСТВО */
-
-function renderAssets(items, containerId, kind) {
-    const container = document.getElementById(containerId);
-    container.replaceChildren();
-
-    if (!items?.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "Пока ничего нет.";
-        container.appendChild(empty);
-        return;
-    }
-
-    items.forEach(item => {
-        const box = document.createElement("div");
-        box.className = "item";
-
-        const name = document.createElement("div");
-        name.className = "item-name";
-        name.textContent = item.name || item.business_type;
-
-        const price = document.createElement("div");
-        price.className = "item-description";
-        price.textContent =
-            "Цена покупки: " + formatMoney(item.purchase_price) + " монет";
-
-        box.append(name, price);
-
-        if (kind === "business") {
-            const income = document.createElement("div");
-            income.className = "item-description";
-            income.textContent =
-                "Доход в час: " + formatMoney(item.income_per_hour);
-            box.appendChild(income);
-        }
-
-        container.appendChild(box);
-    });
-}
-
-function renderCars() {
-    const container = document.getElementById("cars-list");
-    container.replaceChildren();
-
-    if (!catalog?.cars?.length) {
-        container.textContent = "Автомобили пока недоступны.";
-        return;
-    }
-
-    catalog.cars.forEach(item => {
-        createItem(
-            container,
-            item,
-            "Автомобиль для твоей коллекции.",
-            "КУПИТЬ АВТОМОБИЛЬ",
-            () => purchaseAsset("car", item.key)
-        );
-    });
-}
-
-function renderProperties() {
-    const container = document.getElementById("property-list");
-    container.replaceChildren();
-
-    if (!catalog?.properties?.length) {
-        container.textContent = "Объекты недвижимости пока недоступны.";
-        return;
-    }
-
-    catalog.properties.forEach(item => {
-        createItem(
-            container,
-            item,
-            "Новый объект в твоей собственности.",
-            "КУПИТЬ НЕДВИЖИМОСТЬ",
-            () => purchaseAsset("property", item.key)
-        );
-    });
-}
-
-function renderInventory() {
-    if (!inventory) return;
-
-    renderAssets(inventory.businesses, "my-businesses", "business");
-
-    const assets = inventory.assets || [];
-
-    renderAssets(
-        assets.filter(item => item.asset_type === "car"),
-        "my-cars",
-        "car"
-    );
-
-    renderAssets(
-        assets.filter(item => item.asset_type === "property"),
-        "my-property",
-        "property"
-    );
-}
-
-/* ЗАГРУЗКА ДАННЫХ */
-
-async function loadInventory() {
-    inventory = await apiRequest("/api/inventory");
-    renderInventory();
+    updateBalances(user);
+    updateProgression(user);
 }
 
 async function loadCatalog() {
-    catalog = await apiRequest("/api/catalog");
+    const data = await apiRequest("/api/catalog");
+    catalogData = data;
 
-    renderJobs();
-    renderBusinesses();
-    renderCars();
-    renderProperties();
+    const businesses = getArray(data, "businesses");
+    const cars = getArray(data, "cars");
+    const properties = getArray(data, "properties", "real_estate");
+
+    renderCatalog(businesses, "businessCatalog", "business");
+    renderCatalog(cars, "carCatalog", "car");
+    renderCatalog(properties, "propertyCatalog", "property");
 }
 
-/* ИГРОВЫЕ ДЕЙСТВИЯ */
+async function loadInventory() {
+    const data = await apiRequest("/api/inventory");
+    inventoryData = data;
 
-async function doWork(jobKey) {
-    try {
-        const result = await apiRequest(
-            "/api/work",
-            "POST",
-            { job_key: jobKey }
-        );
+    const businesses = getArray(data, "businesses");
+    const cars = getArray(data, "cars", "vehicles");
+    const properties = getArray(data, "properties", "real_estate");
 
-        updateBalances(result.user);
-
-        showMessage(
-            "career-message",
-            result.message + " Получено: " +
-            formatMoney(result.salary) + " монет."
-        );
-
-        await loadQuests();
-
-    } catch (error) {
-        showMessage("career-message", error.message, "error");
-    }
+    renderInventory(businesses, "myBusinesses", "business");
+    renderInventory(cars, "myCars", "car");
+    renderInventory(properties, "myProperties", "property");
 }
 
-async function purchaseBusiness(key) {
-    try {
-        const result = await apiRequest(
-            "/api/business/buy",
-            "POST",
-            { key }
-        );
-
-        updateBalances(result.user);
-        await loadInventory();
-        await loadQuests();
-
-        showMessage("business-message", result.message);
-
-    } catch (error) {
-        showMessage("business-message", error.message, "error");
-    }
-}
-
-async function collectBusiness() {
-    try {
-        const result = await apiRequest(
-            "/api/business/collect",
-            "POST"
-        );
-
-        updateBalances(result.user);
-        await loadInventory();
-        await loadQuests();
-
-        showMessage("business-message", result.message);
-
-    } catch (error) {
-        showMessage("business-message", error.message, "error");
-    }
-}
-
-async function purchaseAsset(kind, key) {
-    const messageId = kind === "car" ? "cars-message" : "property-message";
+async function loadQuests() {
+    const target = document.getElementById("questsList");
 
     try {
-        const result = await apiRequest(
-            "/api/asset/buy",
-            "POST",
-            { kind, key }
-        );
+        const data = await apiRequest("/api/quests");
+        const quests = getArray(data, "quests", "items");
+        const completed = quests.filter(quest => quest.claimed || quest.completed).length;
 
-        updateBalances(result.user);
-        await loadInventory();
+        document.getElementById("questsCount").textContent = completed + "/" + quests.length;
 
-        showMessage(messageId, result.message);
-
-    } catch (error) {
-        showMessage(messageId, error.message, "error");
-    }
-}
-
-/* БАНК */
-
-async function bankTransfer(toBank) {
-    const input = document.getElementById("bank-amount");
-    const amount = Number(input.value);
-
-    if (!Number.isSafeInteger(amount) || amount <= 0) {
-        showMessage("bank-message", "Введи корректную сумму.", "error");
-        return;
-    }
-
-    try {
-        const result = await apiRequest(
-            "/api/bank/transfer",
-            "POST",
-            { amount, to_bank: toBank }
-        );
-
-        updateBalances(result.user);
-        input.value = "";
-
-        showMessage("bank-message", result.message);
-
-    } catch (error) {
-        showMessage("bank-message", error.message, "error");
-    }
-}
-
-/* РЕЙТИНГ */
-
-async function loadLeaderboard() {
-    const data = await apiRequest("/api/leaderboard");
-    const players = data.players || [];
-
-    el.leaderboard.replaceChildren();
-
-    if (!players.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "Пока нет игроков в рейтинге.";
-        el.leaderboard.appendChild(empty);
-        return;
-    }
-
-    players.forEach((player, index) => {
-        const row = document.createElement("div");
-        row.className = "player-row";
-
-        const left = document.createElement("div");
-        left.className = "player-left";
-
-        const place = document.createElement("div");
-        place.className = "player-place";
-        place.textContent = "#" + (index + 1);
-
-        const name = document.createElement("div");
-        name.className = "player-name";
-        name.textContent = player.first_name || "Игрок";
-
-        const money = document.createElement("div");
-        money.className = "player-money";
-        money.textContent = formatMoney(player.total) + " монет";
-
-        left.append(place, name);
-        row.append(left, money);
-        el.leaderboard.appendChild(row);
-    });
-}
-
-/* ЗАПУСК MINI APP */
-
-async function loadApp() {
-    if (!tg) {
-        setConnection("Открой Mini App через Telegram-бота.", "error");
-        el.balance.textContent = "—";
-        return;
-    }
-
-    try {
-        tg.ready();
-        tg.expand();
-
-        tg.setHeaderColor?.("#0b101b");
-        tg.setBackgroundColor?.("#0b101b");
-
-        initData = tg.initData || "";
-
-        if (!initData) {
-            setConnection(
-                "Нет данных авторизации Telegram. Открой приложение через кнопку бота.",
-                "error"
-            );
-            el.balance.textContent = "—";
+        if (!quests.length) {
+            target.innerHTML = '<div class="empty-state">Ежедневные задания пока недоступны.</div>';
             return;
         }
 
-        setConnection("Подключаемся к серверу...", "loading");
+        target.innerHTML = quests.map(quest => {
+            const key = quest.key || quest.quest_key || quest.id;
+            const name = escapeHtml(quest.name || quest.title || "Задание");
+            const description = escapeHtml(quest.description || quest.desc || "");
+            const reward = Number(quest.reward || quest.reward_money || 0);
+            const progress = Number(quest.progress || 0);
+            const goal = Math.max(1, Number(quest.goal || quest.target || 1));
+            const claimed = Boolean(quest.claimed);
+            const done = Boolean(quest.completed || progress >= goal);
+            const percent = Math.min(100, progress / goal * 100);
 
-        console.info("BUSINESS LIFE: Telegram WebApp обнаружен.");
-        console.info("BUSINESS LIFE: initData получен:", Boolean(initData));
-        console.info("BUSINESS LIFE: API:", API_BASE);
-
-        const user = await apiRequest("/api/me");
-        showProfile(user);
-
-        setConnection("Профиль загружен. Загружаем каталог...", "loading");
-        await loadCatalog();
-
-        setConnection("Каталог загружен. Загружаем имущество...", "loading");
-        await loadInventory();
-
-        setConnection("Имущество загружено. Загружаем рейтинг...", "loading");
-        await loadLeaderboard();
-
-        await loadQuests();
-
-        setConnection("Подключение установлено. Все игровые разделы загружены.");
-
+            return `
+                <article class="quest">
+                    <div class="quest-top">
+                        <div class="quest-name">${name}</div>
+                        <div class="quest-reward">+${formatMoney(reward)}</div>
+                    </div>
+                    <div class="quest-description">${description}</div>
+                    <div class="quest-progress">
+                        <div class="quest-progress-fill" style="width:${percent}%"></div>
+                    </div>
+                    <div class="quest-bottom">
+                        <span class="quest-status">${progress}/${goal} · ${claimed ? "Получено" : done ? "Выполнено" : "В процессе"}</span>
+                        <button class="quest-claim" ${!done || claimed ? "disabled" : ""} onclick="claimQuest('${escapeHtml(key)}')">
+                            ${claimed ? "Получено" : "Забрать"}
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join("");
     } catch (error) {
-        console.error("BUSINESS LIFE LOAD ERROR:", error);
-
-        setConnection("Ошибка загрузки: " + error.message, "error");
-
-        el.balance.textContent = "—";
-        el.bank.textContent = "—";
-        el.reputation.textContent = "—";
-        el.balanceNote.textContent = "Не удалось загрузить данные";
+        target.innerHTML = '<div class="empty-state">Не удалось загрузить задания.</div>';
     }
 }
 
-/* КНОПКИ */
+async function claimQuest(key) {
+    try {
+        const data = await apiRequest("/api/quests/" + encodeURIComponent(key) + "/claim", {
+            method: "POST",
+            body: JSON.stringify({})
+        });
 
-document.getElementById("refresh-quests").addEventListener("click", loadQuests);
-
-document.getElementById("close").addEventListener("click", () => {
-    if (tg) {
-        tg.close();
-    } else {
-        window.history.back();
+        showNotice(data.message || "Награда получена!");
+        await Promise.all([loadProfile(), loadQuests()]);
+    } catch (error) {
+        showNotice(error.message, "error");
     }
-});
+}
 
-loadApp();
+async function buyAsset(type, itemId) {
+    try {
+        const data = await apiRequest("/api/asset/buy", {
+            method: "POST",
+            body: JSON.stringify({
+                asset_type: type,
+                item_id: itemId,
+                type: type,
+                key: itemId
+            })
+        });
+
+        showNotice(data.message || "Покупка выполнена!");
+        await refreshAll();
+    } catch (error) {
+        showNotice(error.message, "error");
+    }
+}
+
+async function collectBusiness(businessId) {
+    try {
+        const data = await apiRequest("/api/business/collect", {
+            method: "POST",
+            body: JSON.stringify({ business_id: Number(businessId) })
+        });
+
+        showNotice(data.message || "Доход собран!");
+        await refreshAll();
+    } catch (error) {
+        showNotice(error.message, "error");
+    }
+}
+
+async function loadBusinessManagement() {
+    const target = document.getElementById("myBusinesses");
+
+    try {
+        const data = await apiRequest("/api/business/management");
+        managementData = data;
+
+        const businesses = getArray(data, "businesses", "items");
+
+        if (!businesses.length) {
+            target.innerHTML = '<div class="empty-state">У тебя пока нет предприятий.<br>Приобрети первый бизнес в каталоге ниже.</div>';
+            return;
+        }
+
+        target.innerHTML = businesses.map(business => {
+            const id = Number(business.id);
+            const name = escapeHtml(business.name || business.business_name || "Предприятие");
+            const level = Number(business.level || 1);
+            const employees = Number(business.employees || 0);
+            const branches = Number(business.branches || 0);
+            const gross = Number(business.gross_income || business.income_before_expenses || business.base_income_per_hour || 0);
+            const expenses = Number(business.expenses || business.operating_costs || 0);
+            const net = Number(business.net_income || business.income_per_hour || 0);
+            const canUpgrade = business.can_upgrade !== false && level < 50;
+            const canHire = business.can_hire !== false && employees < 20;
+            const canBranch = business.can_open_branch !== false && branches < 10;
+
+            return `
+                <article class="inventory-card">
+                    <div class="inventory-top">
+                        <div>
+                            <div class="inventory-name">🏢 ${name}</div>
+                            <div class="inventory-type">Управление предприятием</div>
+                        </div>
+                        <div class="inventory-income">${formatMoney(net)}/ч</div>
+                    </div>
+
+                    <div class="management-stats">
+                        <div class="management-stat">
+                            <div class="management-stat-label">Уровень</div>
+                            <div class="management-stat-value">${level}/50</div>
+                        </div>
+                        <div class="management-stat">
+                            <div class="management-stat-label">Сотрудники</div>
+                            <div class="management-stat-value">${employees}/20</div>
+                        </div>
+                        <div class="management-stat">
+                            <div class="management-stat-label">Филиалы</div>
+                            <div class="management-stat-value">${branches}/10</div>
+                        </div>
+                    </div>
+
+                    <div class="management-stats">
+                        <div class="management-stat">
+                            <div class="management-stat-label">Доход/ч</div>
+                            <div class="management-stat-value">${formatMoney(gross)}</div>
+                        </div>
+                        <div class="management-stat">
+                            <div class="management-stat-label">Расходы/ч</div>
+                            <div class="management-stat-value">${formatMoney(expenses)}</div>
+                        </div>
+                        <div class="management-stat">
+                            <div class="management-stat-label">Прибыль/ч</div>
+                            <div class="management-stat-value">${formatMoney(net)}</div>
+                        </div>
+                    </div>
+
+                    <div class="management-actions">
+                        <button class="management-button primary" ${canUpgrade ? "" : "disabled"} onclick="businessAction('upgrade', ${id})">
+                            ⬆ Улучшить
+                        </button>
+                        <button class="management-button" ${canHire ? "" : "disabled"} onclick="businessAction('hire', ${id})">
+                            👥 Сотрудник
+                        </button>
+                        <button class="management-button" ${canBranch ? "" : "disabled"} onclick="businessAction('branch', ${id})">
+                            🏬 Филиал
+                        </button>
+                    </div>
+
+                    <button class="secondary-button" onclick="collectBusiness(${id})">
+                        💰 Собрать доход
+                    </button>
+                </article>
+            `;
+        }).join("");
+    } catch (error) {
+        target.innerHTML = '<div class="empty-state">Не удалось загрузить управление бизнесом.<br>Попробуй обновить приложение.</div>';
+    }
+}
+
+async function businessAction(action, businessId) {
+    const endpoints = {
+        upgrade: "/api/business/upgrade",
+        hire: "/api/business/hire",
+        branch: "/api/business/branch"
+    };
+
+    const endpoint = endpoints[action];
+    if (!endpoint) return;
+
+    const buttonLabels = {
+        upgrade: "Улучшение предприятия",
+        hire: "Наём сотрудника",
+        branch: "Открытие филиала"
+    };
+
+    try {
+        const data = await apiRequest(endpoint, {
+            method: "POST",
+            body: JSON.stringify({ business_id: Number(businessId) })
+        });
+
+        showNotice(data.message || buttonLabels[action] + " выполнено!");
+        await Promise.all([
+            loadProfile(),
+            loadInventory(),
+            loadBusinessManagement()
+        ]);
+    } catch (error) {
+        showNotice(error.message, "error");
+    }
+}
+
+async function bankTransfer(action) {
+    const input = document.getElementById("bankAmount");
+    const amount = Number(input.value);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        showNotice("Введи корректную сумму.", "error");
+        return;
+    }
+
+    try {
+        const data = await apiRequest("/api/bank/transfer", {
+            method: "POST",
+            body: JSON.stringify({
+                action,
+                operation: action,
+                amount
+            })
+        });
+
+        input.value = "";
+        showNotice(data.message || "Перевод выполнен!");
+        await loadProfile();
+    } catch (error) {
+        showNotice(error.message, "error");
+    }
+}
+
+async function loadLeaderboard() {
+    const target = document.getElementById("leaderboard");
+    target.innerHTML = '<div class="loading">Загружаем рейтинг...</div>';
+
+    try {
+        const data = await apiRequest("/api/leaderboard");
+        const players = getArray(data, "players", "leaderboard", "items");
+
+        if (!players.length) {
+            target.innerHTML = '<div class="empty-state">Рейтинг пока пуст.</div>';
+            return;
+        }
+
+        target.innerHTML = players.map((player, index) => {
+            const name = escapeHtml(player.first_name || player.name || "Игрок");
+            const balance = Number(player.total_wealth ?? player.balance ?? player.money ?? 0);
+            const level = Number(player.level || 1);
+
+            return `
+                <div class="leaderboard-item">
+                    <div class="leaderboard-place">#${index + 1}</div>
+                    <div class="leaderboard-name">${name}<br><span style="color:var(--muted);font-size:9px">Уровень ${level}</span></div>
+                    <div class="leaderboard-money">${formatMoney(balance)}</div>
+                </div>
+            `;
+        }).join("");
+    } catch (error) {
+        target.innerHTML = '<div class="empty-state">Не удалось загрузить рейтинг.</div>';
+    }
+}
+
+async function refreshAll() {
+    await Promise.all([
+        loadProfile(),
+        loadInventory(),
+        loadBusinessManagement(),
+        loadQuests()
+    ]);
+}
+
+async function initializeApp() {
+    try {
+        await loadProfile();
+
+        await Promise.all([
+            loadCatalog(),
+            loadInventory(),
+            loadQuests(),
+            loadBusinessManagement()
+        ]);
+    } catch (error) {
+        showNotice(error.message || "Не удалось подключиться к серверу.", "error");
+    }
+}
+
+initializeApp();
 </script>
-
 </body>
 </html>
